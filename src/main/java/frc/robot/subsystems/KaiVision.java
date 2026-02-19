@@ -27,10 +27,10 @@ public class KaiVision extends SubsystemBase {
 
         // tx ranges from (-hfov/2) to (hfov/2) in degrees. If your target is on the rightmost edge of 
         // your limelight 3 feed, tx should return roughly 31 degrees.
-        double targetingAngularVelocity = LimelightHelpers.getTX("limelight") * kP;
+        double targetingAngularVelocity = LimelightHelpers.getTX(CAM_1) * kP;
 
         // convert to radians per second for our drive method
-        targetingAngularVelocity *= ROTATION_SCALING;
+        targetingAngularVelocity *= kMaxAngularSpeed;
 
         //invert since tx is positive when the target is to the right of the crosshair
         targetingAngularVelocity *= -1.0;
@@ -41,8 +41,8 @@ public class KaiVision extends SubsystemBase {
     double limelight_range_proportional()
     {    
         double kP = .1;
-        double targetingForwardSpeed = LimelightHelpers.getTY("limelight") * kP;
-        targetingForwardSpeed *= DRIVE_SCALING;
+        double targetingForwardSpeed = LimelightHelpers.getTY(CAM_1) * kP;
+        targetingForwardSpeed *= kMaxSpeed;
         targetingForwardSpeed *= -1.0;
         return targetingForwardSpeed;
     }

@@ -61,5 +61,7 @@ public final class Constants {
 
   public static final class VisionConstants {
     public static final String CAM_1 = "Shooter";
+    public static final double kMaxAngularSpeed = 1.096;
+    public static final double kMaxSpeed = 16.44;
   }
 }
