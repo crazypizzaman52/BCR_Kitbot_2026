@@ -60,7 +60,11 @@ public final class Constants {
   }
 
   public static final class VisionConstants {
-    public static final String CAM_1 = "Shooter";
+    // Tune these
+    public static final double kP = 0.035;
+    public static final double deadbandDeg = 1.0;      // ignore tiny error near center
+    public static final double maxTurnCmd = 1.0;       // clamp before scaling (unitless)
+    public static final String limelightName = "limelight";
     public static final double kMaxAngularSpeed = 1.096;
     public static final double kMaxSpeed = 16.44;
   }
